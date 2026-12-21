@@ -724,6 +724,13 @@ jobs:
           # --- プロファイルの検査と、Entitlements の生成 -------------------------
           echo "$MAC_PROVISION_PROFILE" | base64 --decode > "$W/app.provisionprofile"
           security cms -D -i "$W/app.provisionprofile" > "$W/profile.plist"
+          # macOS 用プロファイルは com.apple.* 付き、iOS 用は付かないキー名を使う。
+          # iOS 用プロファイルを MAC_PROVISION_PROFILE に登録した場合は、ここで原因が分かるようにする。
+          PLATFORM=$($PB -c 'Print :Platform' "$W/profile.plist" | tr '\n' ' ')
+          if ! $PB -c 'Print :Entitlements:com.apple.application-identifier' "$W/profile.plist" >/dev/null 2>&1; then
+            echo "::error::MAC_PROVISION_PROFILE は macOS 用プロファイルではありません (Platform: ${PLATFORM}, Name: $($PB -c 'Print :Name' "$W/profile.plist"))。Apple Developer で Mac App Store Connect 配布のプロファイル (.provisionprofile) を作成して登録してください。"
+            exit 1
+          fi
           APP_ID=$($PB -c 'Print :Entitlements:com.apple.application-identifier' "$W/profile.plist")
           TEAM_ID=$($PB -c 'Print :Entitlements:com.apple.developer.team-identifier' "$W/profile.plist")
           echo "Profile name:   $($PB -c 'Print :Name' "$W/profile.plist")"
