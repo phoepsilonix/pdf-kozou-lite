@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "PDF小僧のデフォルト権限",
+  "description": "PDF小僧ライトのデフォルト権限",
   "windows": ["main"],
   "platforms": ["windows", "linux", "macOS"],
   "permissions": [

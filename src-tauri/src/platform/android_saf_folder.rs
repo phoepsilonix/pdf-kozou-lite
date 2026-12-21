@@ -33,7 +33,7 @@
 // 重複して持たせない)。
 //
 // Kotlin 側の実装は
-//   gen/android/app/src/main/java/phoepsilonix/pdfkozou/SafFolderPlugin.kt
+//   gen/android/app/src/main/java/phoepsilonix/pdfkozoulite/SafFolderPlugin.kt
 // にある。
 
 use serde::{Deserialize, Serialize};
@@ -265,7 +265,7 @@ impl KozouSafFolder {
 pub fn kozou_saf_folder_plugin() -> TauriPlugin<tauri::Wry> {
     Builder::new("kozou-saf-folder")
         .setup(|app, api| {
-            let handle = api.register_android_plugin("phoepsilonix.pdfkozou", "SafFolderPlugin")?;
+            let handle = api.register_android_plugin("phoepsilonix.pdfkozoulite", "SafFolderPlugin")?;
             app.manage(KozouSafFolder(handle));
             Ok(())
         })

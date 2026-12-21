@@ -178,7 +178,7 @@ pub fn auto_convert_if_needed(
 
     // <system_temp>/pdf-kozou/ 内に一時ファイルを作成
     // Tauri 側の kozou_temp_dir() と同じディレクトリで統一する
-    let kozou_tmp_dir = std::env::temp_dir().join("pdf-kozou");
+    let kozou_tmp_dir = std::env::temp_dir().join("pdf-kozou-lite");
     let _ = std::fs::create_dir_all(&kozou_tmp_dir);
 
     let tmp = tempfile::Builder::new()

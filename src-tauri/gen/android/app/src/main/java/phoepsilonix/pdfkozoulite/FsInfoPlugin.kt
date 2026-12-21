@@ -20,7 +20,7 @@
 //   (ContentResolver は Cursor 越しに通常の Kotlin String を返すため、
 //   日本語を含む任意の Unicode ファイル名も正しく取得できる)。
 
-package phoepsilonix.pdfkozou
+package phoepsilonix.pdfkozoulite
 
 import android.net.Uri
 import android.provider.DocumentsContract

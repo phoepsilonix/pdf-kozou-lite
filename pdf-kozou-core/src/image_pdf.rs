@@ -738,7 +738,7 @@ impl TempPdfCache {
 
 /// 一時ファイルの置き場所 (Tauri 側の kozou_temp_dir と同じ)
 fn kozou_temp_dir() -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join("pdf-kozou");
+    let dir = std::env::temp_dir().join("pdf-kozou-lite");
     let _ = std::fs::create_dir_all(&dir);
     dir
 }

@@ -1,8 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "PDF-Kozou",
+  "productName": "PDF-Kozou-Lite",
+  "mainBinaryName": "pdf-kozou-lite",
   "version": "../package.json",
-  "identifier": "phoepsilonix.PDF-Kozou",
+  "identifier": "phoepsilonix.PDF-Kozou-Lite",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -15,7 +16,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "PDF Kozou",
+        "title": "PDF Kozou Lite",
         "width": 1280,
         "height": 820,
         "minWidth": 380,
@@ -52,7 +53,7 @@
       {
         "ext": ["pdf"],
         "name": "PDF Document",
-        "description": "Open with PDF Kozou",
+        "description": "Open with PDF Kozou Lite",
         "mimeType": "application/pdf"
       }
     ]

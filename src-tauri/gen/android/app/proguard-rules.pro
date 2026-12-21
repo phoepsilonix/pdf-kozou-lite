@@ -31,11 +31,11 @@
 # アプリ独自の Tauri プラグインクラス自体も明示的に keep(上の
 # @TauriPlugin ルールと重複するが、アノテーション経由の keep が
 # 何らかの理由で効かない場合の保険として明示しておく)。
--keep class phoepsilonix.pdfkozou.MainActivity { *; }
--keep class phoepsilonix.pdfkozou.SafFolderPlugin { *; }
--keep class phoepsilonix.pdfkozou.MediaStorePlugin { *; }
--keep class phoepsilonix.pdfkozou.FsInfoPlugin { *; }
--keep class phoepsilonix.pdfkozou.PendingFilesPlugin { *; }
+-keep class phoepsilonix.pdfkozoulite.MainActivity { *; }
+-keep class phoepsilonix.pdfkozoulite.SafFolderPlugin { *; }
+-keep class phoepsilonix.pdfkozoulite.MediaStorePlugin { *; }
+-keep class phoepsilonix.pdfkozoulite.FsInfoPlugin { *; }
+-keep class phoepsilonix.pdfkozoulite.PendingFilesPlugin { *; }
 
 # JNI (external fun / native method) を含むクラス自体は
 # proguard-android-optimize.txt のデフォルトルールで既に keep

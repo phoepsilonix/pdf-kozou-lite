@@ -38,9 +38,9 @@ pub fn kozou_temp_dir() -> PathBuf {
         .get()
         .cloned()
         .unwrap_or_else(std::env::temp_dir)
-        .join("pdf-kozou");
+        .join("pdf-kozou-lite");
     #[cfg(not(mobile))]
-    let base = std::env::temp_dir().join("pdf-kozou");
+    let base = std::env::temp_dir().join("pdf-kozou-lite");
 
     if !base.exists() {
         let _ = std::fs::create_dir_all(&base);
@@ -75,9 +75,9 @@ pub fn cleanup_kozou_temp() {
         .get()
         .cloned()
         .unwrap_or_else(std::env::temp_dir)
-        .join("pdf-kozou");
+        .join("pdf-kozou-lite");
     #[cfg(not(mobile))]
-    let dir = std::env::temp_dir().join("pdf-kozou");
+    let dir = std::env::temp_dir().join("pdf-kozou-lite");
 
     if dir.exists() {
         let _ = std::fs::remove_dir_all(&dir);

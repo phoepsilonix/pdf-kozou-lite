@@ -26,7 +26,7 @@ use serde::{Deserialize, Serialize};
 /// 存在しなければ作成する (失敗しても best-effort で続行)。
 /// Tauri 側 (`src-tauri/src/tempdir.rs`) の `kozou_temp_dir()` と同じ場所を指す。
 fn kozou_tmp_dir() -> std::path::PathBuf {
-    let base = std::env::temp_dir().join("pdf-kozou");
+    let base = std::env::temp_dir().join("pdf-kozou-lite");
     let _ = std::fs::create_dir_all(&base);
     base
 }
@@ -1213,7 +1213,7 @@ pub(crate) fn compose_imposition_keep_text_hayro(
     req: &crate::stext::ComposeImpositionPdfKeepTextRequest,
 ) -> std::result::Result<(), String> {
     let tmp_dir = {
-        let base = std::env::temp_dir().join("pdf-kozou");
+        let base = std::env::temp_dir().join("pdf-kozou-lite");
         let _ = std::fs::create_dir_all(&base);
         base
     };
@@ -1302,7 +1302,7 @@ pub fn compose_image_pdf_keep_text_with_quality(
     let metadata = collect_metadata(input);
 
     let tmp_dir = {
-        let base = std::env::temp_dir().join("pdf-kozou");
+        let base = std::env::temp_dir().join("pdf-kozou-lite");
         let _ = std::fs::create_dir_all(&base);
         base
     };

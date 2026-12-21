@@ -29,7 +29,7 @@
 //   バイトコピーを担う。ここでは「ファイルを探す/新規作成する」ところ
 //   までしか行わない。
 
-package phoepsilonix.pdfkozou
+package phoepsilonix.pdfkozoulite
 
 import android.app.Activity
 import android.content.Intent

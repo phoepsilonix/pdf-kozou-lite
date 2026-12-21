@@ -908,7 +908,7 @@ pub fn rasterize_pdf_no_text(
         "[render] no-text: removed {} text operator(s) in {} content stream(s)",
         stats.removed_ops, stats.streams
     );
-    let dir = std::env::temp_dir().join("pdf-kozou");
+    let dir = std::env::temp_dir().join("pdf-kozou-lite");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let tmp = dir.join(format!("kozou_notext_{}.pdf", std::process::id()));
     std::fs::write(&tmp, &stripped).map_err(|e| format!("write temp: {e}"))?;

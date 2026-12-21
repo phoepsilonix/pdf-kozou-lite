@@ -318,7 +318,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building PDF小僧");
+        .expect("error while building PDF小僧ライト");
 
     // ── アプリのイベントループ実行（終了時クリーンアップ付き） ────────────
     // Tauri v2: Builder::run() の代わりに build() + App::run() を使うことで

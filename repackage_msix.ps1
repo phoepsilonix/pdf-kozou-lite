@@ -16,9 +16,9 @@ if (Test-Path "package.json") {
 # --- 設定セクション ---
 $SourceDir = "target\release\ready_to_pack"
 $PublisherId = "CN=1CB57BC7-DF63-47F3-83C8-6A33A692A2CF"
-$PackageName = "phoepsilonix.PDF-Kozou"
+$PackageName = "phoepsilonix.PDF-Kozou-Lite"
 # パラメータを使ってパスとマニフェスト用バージョンを生成
-$targetMsix = "target\release\bundle\msi\PDF-Kozou_${PackageVersion}_universal.msix"
+$targetMsix = "target\release\bundle\msi\PDF-Kozou-Lite_${PackageVersion}_universal.msix"
 $manifestVersion = "${PackageVersion}.0" # MSIX用 (x.x.x.0)
 
 #$pfxPath = "pdf-kozou.pfx" 
@@ -41,7 +41,7 @@ Write-Host "--- Creating Universal MSIX (ja-JP & en-US) ---"
 New-Item -Path "$SourceDir\Assets" -ItemType Directory -Force -ErrorAction SilentlyContinue
 
 # 2. 実行ファイルのコピー
-Copy-Item "target\release\pdf-kozou.exe" -Destination "$SourceDir\" -Force
+Copy-Item "target\release\pdf-kozou-lite.exe" -Destination "$SourceDir\" -Force
 Copy-Item "target\release\pdf-kozou-core.exe" -Destination "$SourceDir\" -Force
 Copy-Item "target\release\WebView2Loader.dll" -Destination "$SourceDir\" -Force
 
@@ -65,7 +65,7 @@ $xml = @"
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap">
   <Identity Name="$PackageName" Publisher="$PublisherId" Version="$manifestVersion" ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>PDF-Kozou</DisplayName>
+    <DisplayName>PDF-Kozou-Lite</DisplayName>
     <PublisherDisplayName>phoepsilonix</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -77,8 +77,8 @@ $xml = @"
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
   </Dependencies>
   <Applications>
-    <Application Id="App" Executable="pdf-kozou.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="PDF-Kozou" Description="PDF-Kozou" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+    <Application Id="App" Executable="pdf-kozou-lite.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="PDF-Kozou-Lite" Description="PDF-Kozou-Lite" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
       </uap:VisualElements>
     </Application>

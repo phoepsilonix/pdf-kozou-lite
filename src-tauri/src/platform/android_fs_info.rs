@@ -20,7 +20,7 @@
 //   (これは日本語を含む任意の Unicode ファイル名にも対応する)。
 //
 // Kotlin 側の実装は
-//   gen/android/app/src/main/java/phoepsilonix/pdfkozou/FsInfoPlugin.kt
+//   gen/android/app/src/main/java/phoepsilonix/pdfkozoulite/FsInfoPlugin.kt
 // にある。別クレート・別 Gradle モジュールに切り出さず、アプリ自身の
 // パッケージに直接置いている。`register_android_plugin` はクラスを
 // JNI 越しに直接ロードするだけなので、独立したプラグインクレートで
@@ -93,7 +93,7 @@ impl KozouFsInfo {
 pub fn kozou_fs_info_plugin() -> TauriPlugin<tauri::Wry> {
     Builder::new("kozou-fs-info")
         .setup(|app, api| {
-            let handle = api.register_android_plugin("phoepsilonix.pdfkozou", "FsInfoPlugin")?;
+            let handle = api.register_android_plugin("phoepsilonix.pdfkozoulite", "FsInfoPlugin")?;
             app.manage(KozouFsInfo(handle));
             Ok(())
         })

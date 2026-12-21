@@ -1,6 +1,6 @@
 {
   "screen": {
-    "home": "PDF Kozou home screen. Press Ctrl+O to open files. Alt+1 through 9 to launch tools. Alt+T to toggle text to speech. Press F1 for keyboard shortcuts.",
+    "home": "PDF Kozou Lite home screen. Press Ctrl+O to open files. Alt+1 through 9 to launch tools. Alt+T to toggle text to speech. Press F1 for keyboard shortcuts.",
     "trim": "Trim page. Enter margin values and press Ctrl+Enter to execute.",
     "split": "Split page. Select split method and press Ctrl+Enter to execute.",
     "merge": "Merge and reorder page. Add files, expand pages to reorder them if needed, then press Ctrl+Enter to run.",
@@ -793,9 +793,9 @@
     "photo_only": "Display only the background image."
   },
   "license": {
-    "title": "About PDF Kozou",
+    "title": "About PDF Kozou Lite",
     "formats_heading": "📂 Supported File Formats",
-    "formats_intro": "PDF Kozou opens PDF, image and SVG files. Images and SVG are converted to PDF internally, then you can split, merge, trim, compress, or export as images.",
+    "formats_intro": "PDF Kozou Lite opens PDF, image and SVG files. Images and SVG are converted to PDF internally, then you can split, merge, trim, compress, or export as images.",
     "formats_direct": "✅ Native support (processed as PDF)",
     "formats_convert": "🔄 Auto-converted to PDF",
     "formats_note_title": "💡 About conversion:",
@@ -832,14 +832,14 @@
     "license_usage_hayro": "Rendering PDF and extracting text",
     "license_usage_ui": "User interface",
     "notices_heading": "📄 Copyright Notices",
-    "notices_intro": "The libraries used by PDF Kozou include data such as fonts. Their copyright notices, and the licenses of all dependencies, are shown here.",
+    "notices_intro": "The libraries used by PDF Kozou Lite include data such as fonts. Their copyright notices, and the licenses of all dependencies, are shown here.",
     "notices_gs_note": "Ghostscript (AGPL v3) is not included in this application. A separately installed copy is run as a separate process, so no notice is shown here. Its own license applies.",
     "notices_all_show": "Show licenses of all dependencies",
     "notices_all_hide": "Hide licenses of all dependencies",
     "notices_all_loading": "Loading…",
     "notices_all_error": "Could not load the file",
     "source_heading": "🐙 Source Code",
-    "source_body": "PDF Kozou is an open source project. Feature requests, bug reports, and the latest source code are available at the repository.",
+    "source_body": "PDF Kozou Lite is an open source project. Feature requests, bug reports, and the latest source code are available at the repository.",
     "github_btn": "GitHub",
     "gs_path_heading": "🔧 Manual GS Path",
     "gs_path_title": "Specify Ghostscript executable",

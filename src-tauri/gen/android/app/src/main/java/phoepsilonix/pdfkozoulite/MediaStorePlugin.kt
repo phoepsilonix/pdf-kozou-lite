@@ -27,7 +27,7 @@
 //       成果物として自然な挙動)
 //   という利点がある。
 
-package phoepsilonix.pdfkozou
+package phoepsilonix.pdfkozoulite
 
 import android.content.ContentValues
 import android.os.Build

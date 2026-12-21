@@ -246,7 +246,7 @@ const LicensePage: React.FC = () => {
 
   const openGitHub = async () => {
     try {
-      await openUrl("https://github.com/phoepsilonix/pdf-kozou");
+      await openUrl("https://github.com/phoepsilonix/pdf-kozou-lite");
     } catch (e) {
       console.error("Failed to open browser:", e);
     }
@@ -695,7 +695,7 @@ const LicensePage: React.FC = () => {
       <div style={s.footer}>
         Copyright © 2026 phoepsilonix
         <br />
-        https://github.com/phoepsilonix/pdf-kozou
+        https://github.com/phoepsilonix/pdf-kozou-lite
         <br />
         Licensed under AGPL-3.0-or-later
         <br />

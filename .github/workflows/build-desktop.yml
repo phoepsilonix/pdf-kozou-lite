@@ -5,7 +5,7 @@ on:
     tags:
       - 'v*'
   pull_request:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
     inputs:
       save_cache:
@@ -202,8 +202,8 @@ jobs:
         run: |
           APP_VER=$(jq -r ".version" package.json)
           RELEASE_DIR="target/release/bundle/"
-          chmod +x ${RELEASE_DIR}/appimage/PDF-Kozou_${APP_VER}_amd64.AppImage
-          ${RELEASE_DIR}/appimage/PDF-Kozou_${APP_VER}_amd64.AppImage --appimage-extract
+          chmod +x ${RELEASE_DIR}/appimage/PDF-Kozou-Lite_${APP_VER}_amd64.AppImage
+          ${RELEASE_DIR}/appimage/PDF-Kozou-Lite_${APP_VER}_amd64.AppImage --appimage-extract
           cd squashfs-root
           # EGL/GL 系
           rm -f usr/lib/libepoxy.so.*
@@ -229,17 +229,17 @@ jobs:
           rm -f usr/lib/libibus-1.0.so.*
           rm -f usr/lib/libfcitx*.so.*
           cd ..
-          ARCH=x86_64 ./appimagetool-x86_64.AppImage squashfs-root PDF-Kozou_${APP_VER}_amd64.AppImage
-          mv PDF-Kozou_${APP_VER}_amd64.AppImage ${RELEASE_DIR}/appimage/
-          chmod +x ${RELEASE_DIR}/appimage/PDF-Kozou_${APP_VER}_amd64.AppImage
+          ARCH=x86_64 ./appimagetool-x86_64.AppImage squashfs-root PDF-Kozou-Lite_${APP_VER}_amd64.AppImage
+          mv PDF-Kozou-Lite_${APP_VER}_amd64.AppImage ${RELEASE_DIR}/appimage/
+          chmod +x ${RELEASE_DIR}/appimage/PDF-Kozou-Lite_${APP_VER}_amd64.AppImage
 
       - name: 7zip packages
         run: |
           APP_VER=$(jq -r ".version" package.json)
-          PKG_NAME="PDF-Kozou_${APP_VER}_amd64-linux"
-          PKG_FOLDER="PDF-Kozou"
+          PKG_NAME="PDF-Kozou-Lite_${APP_VER}_amd64-linux"
+          PKG_FOLDER="PDF-Kozou-Lite"
           mkdir -p ${PKG_FOLDER}
-          cp -a target/release/pdf-kozou ${PKG_FOLDER}
+          cp -a target/release/pdf-kozou-lite ${PKG_FOLDER}
           #cp -a target/release/pdf-kozou-core ${PKG_FOLDER}||true
 
           # tar.bz2
@@ -255,7 +255,7 @@ jobs:
 
           # 7zip
           mkdir -p target/release/bundle/7z/
-          7z a -mx=9 -m0=lzma:fb273:mc369:lc2:pb2 ${PKG_NAME}.7z PDF-Kozou/
+          7z a -mx=9 -m0=lzma:fb273:mc369:lc2:pb2 ${PKG_NAME}.7z ${PKG_FOLDER}/
           #7z a -mx=9 -m0=lzma:fb230:mc369:lc2:pb2 ${PKG_NAME}.7z ${PKG_FOLDER}/
           mv ${PKG_NAME}.7z target/release/bundle/7z/
 
@@ -295,6 +295,7 @@ jobs:
     runs-on: windows-latest
     env:
       GIT_CONFIG_PARAMETERS: "'core.symlinks=true'"
+      HAS_MSIX: ${{ secrets.MSIX_PFX_BASE64 != '' }}
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -456,6 +457,7 @@ jobs:
           #cargo tauri build
 
       - name: Decode PFX Certificate
+        if: ${{ env.HAS_MSIX == 'true' }}
         shell: pwsh
         env:
           PFX_BASE64: ${{ secrets.MSIX_PFX_BASE64 }}
@@ -465,6 +467,7 @@ jobs:
           [IO.File]::WriteAllBytes($pfxPath, $pfxBytes)
 
       - name: Package and Sign MSIX
+        if: ${{ env.HAS_MSIX == 'true' }}
         shell: pwsh
         env:
           PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
@@ -654,7 +657,7 @@ jobs:
         if: ${{ steps.mac_devid.outputs.enabled == 'true' }}
         run: |
           set -uo pipefail
-          APP="target/universal-apple-darwin/release/bundle/macos/PDF-Kozou.app"
+          APP="target/universal-apple-darwin/release/bundle/macos/PDF-Kozou-Lite.app"
           echo "--- codesign (app) ---"
           codesign -dvv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|flags|Timestamp' || true
           codesign --verify --deep --strict --verbose=2 "$APP" || echo "::warning::app の署名検証に失敗しました"
@@ -728,8 +731,8 @@ jobs:
           echo "Team:           $TEAM_ID"
           echo "Platform:       $($PB -c 'Print :Platform' "$W/profile.plist" | tr '\n' ' ')"
           echo "Expiration:     $($PB -c 'Print :ExpirationDate' "$W/profile.plist")"
-          if [ "$APP_ID" != "${TEAM_ID}.phoepsilonix.PDF-Kozou" ]; then
-            echo "::error::プロファイルの App ID ($APP_ID) が ${TEAM_ID}.phoepsilonix.PDF-Kozou と一致しません"
+          if [ "$APP_ID" != "${TEAM_ID}.phoepsilonix.PDF-Kozou-Lite" ]; then
+            echo "::error::プロファイルの App ID ($APP_ID) が ${TEAM_ID}.phoepsilonix.PDF-Kozou-Lite と一致しません"
             exit 1
           fi
 
@@ -780,9 +783,9 @@ jobs:
           echo "Installer identity: $INSTALLER_IDENTITY"
 
           # --- .app を複製してプロファイルを同梱し、署名 ------------------------
-          SRC="target/universal-apple-darwin/release/bundle/macos/PDF-Kozou.app"
+          SRC="target/universal-apple-darwin/release/bundle/macos/PDF-Kozou-Lite.app"
           test -d "$SRC" || { echo "::error::$SRC が見つかりません"; exit 1; }
-          APP="$W/PDF-Kozou.app"
+          APP="$W/PDF-Kozou-Lite.app"
           ditto "$SRC" "$APP"
           cp "$W/app.provisionprofile" "$APP/Contents/embedded.provisionprofile"
           # Developer ID の公証チケット(ステープル済みの場合)は MAS 用には不要なので除去
@@ -803,7 +806,7 @@ jobs:
           # --- pkg を作成して Installer 証明書で署名 ----------------------------
           APP_VER=$(jq -r ".version" package.json)
           mkdir -p bundle-mas
-          PKG="bundle-mas/PDF-Kozou_${APP_VER}_universal-macos-appstore.pkg"
+          PKG="bundle-mas/PDF-Kozou-Lite_${APP_VER}_universal-macos-appstore.pkg"
           productbuild --sign "$INSTALLER_IDENTITY" --keychain "$KC" \
             --component "$APP" /Applications "$PKG"
           pkgutil --check-signature "$PKG"
@@ -856,11 +859,9 @@ jobs:
           rm -rf ./bundle
           mkdir -p bundle/macos
           APP_VER=$(jq -r ".version" package.json)
-          PKG_NAME="PDF-Kozou_${APP_VER}_universal-macos"
-          PKG_FOLDER="PDF-Kozou.app"
-          APP_FOLDER="target/universal-apple-darwin/release/bundle/macos/PDF-Kozou.app"
-          mkdir -p ${PKG_FOLDER}
-          #cp -a ${APP_FOLDER} ${PKG_FOLDER}
+          PKG_NAME="PDF-Kozou-Lite_${APP_VER}_universal-macos"
+          PKG_FOLDER="PDF-Kozou-Lite.app"
+          APP_FOLDER="target/universal-apple-darwin/release/bundle/macos/PDF-Kozou-Lite.app"
           mv ${APP_FOLDER} ${PKG_FOLDER}
 
           # tar.bz2
@@ -881,8 +882,8 @@ jobs:
 
       - name: move bundle folder
         run: |
-          # /Users/runner/work/pdf-kozou/pdf-kozou/target/universal-apple-darwin/release/bundle/macos/PDF-Kozou.app
-          # /Users/runner/work/pdf-kozou/pdf-kozou/target/universal-apple-darwin/release/bundle/dmg/PDF-Kozou_1.7.14_universal.dmg
+          # /Users/runner/work/pdf-kozou/pdf-kozou/target/universal-apple-darwin/release/bundle/macos/PDF-Kozou-Lite.app
+          # /Users/runner/work/pdf-kozou/pdf-kozou/target/universal-apple-darwin/release/bundle/dmg/PDF-Kozou-Lite_1.7.14_universal.dmg
 
           mv target/release/bundle/dmg/*.dmg bundle/macos/ 2>/dev/null || true
           #mv target/release/bundle/macos/*.app bundle/macos/ 2>/dev/null || true
@@ -914,6 +915,8 @@ jobs:
   build-android:
     if: ${{ github.event.inputs.skip_android != 'true' }}
     runs-on: ubuntu-22.04
+    env:
+      HAS_ANDROID_KEY: ${{ secrets.ANDROID_KEY_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -985,6 +988,7 @@ jobs:
       #    pnpm exec tauri android init --ci || true
 
       - name: setup Android signing
+        if: ${{ env.HAS_ANDROID_KEY == 'true' }}
         run: |
           cd src-tauri/gen/android
           echo "keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}" > keystore.properties

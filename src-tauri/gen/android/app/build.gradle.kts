@@ -20,10 +20,10 @@ android {
       sourceCompatibility = JavaVersion.VERSION_21
       targetCompatibility = JavaVersion.VERSION_21
     }
-    namespace = "phoepsilonix.pdfkozou"
+    namespace = "phoepsilonix.pdfkozoulite"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "phoepsilonix.pdfkozou"
+        applicationId = "phoepsilonix.pdfkozoulite"
         minSdk = 24
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()

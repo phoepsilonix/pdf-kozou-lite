@@ -1,4 +1,4 @@
-package phoepsilonix.pdfkozou
+package phoepsilonix.pdfkozoulite
 
 import android.content.Intent
 import android.os.Bundle

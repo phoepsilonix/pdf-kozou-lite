@@ -24,7 +24,7 @@
 //   `getPendingFiles` 呼び出し後(= フロントが処理できるタイミング)に
 //   行う。
 
-package phoepsilonix.pdfkozou
+package phoepsilonix.pdfkozoulite
 
 import android.app.Activity
 import android.content.Intent

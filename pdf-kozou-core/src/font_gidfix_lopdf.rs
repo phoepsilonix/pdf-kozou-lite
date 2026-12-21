@@ -219,7 +219,7 @@ fn quick_may_need_fix(path: &str) -> bool {
 pub(crate) fn fixed_tempfile(input: &str) -> Option<tempfile::NamedTempFile> {
     let m = mupdf_input(input);
     m._keep.as_ref()?;
-    let dir = std::env::temp_dir().join("pdf-kozou");
+    let dir = std::env::temp_dir().join("pdf-kozou-lite");
     let _ = std::fs::create_dir_all(&dir);
     let mut tmp = tempfile::Builder::new()
         .prefix("gid_fixed_")
@@ -280,7 +280,7 @@ pub(crate) fn mupdf_input(input: &str) -> MuInput {
 
     // 作成は、ロックの外で行う (lopdf で読むので重い)
     let copy = if looks_like_pdf(input) {
-        let dir = std::env::temp_dir().join("pdf-kozou");
+        let dir = std::env::temp_dir().join("pdf-kozou-lite");
         let _ = std::fs::create_dir_all(&dir);
         purge_stale(&dir);
         fixed_copy_file(input, &dir).map(std::sync::Arc::new)

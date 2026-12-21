@@ -1,6 +1,6 @@
 {
   "screen": {
-    "home": "PDF小僧のホーム画面です。Ctrl+Oでファイルを開けます。Alt+1から9でツールを起動できます。Alt+Tで読み上げの切り替え。F1でショートカット一覧を読み上げます。",
+    "home": "PDF小僧ライトのホーム画面です。Ctrl+Oでファイルを開けます。Alt+1から9でツールを起動できます。Alt+Tで読み上げの切り替え。F1でショートカット一覧を読み上げます。",
     "trim": "トリミング画面です。数値を入力して余白を指定し、Ctrl+Enterで実行してください。",
     "split": "分割画面です。分割方法を選択し、Ctrl+Enterで実行してください。",
     "merge": "結合・並べ替え画面です。ファイルを追加し、必要ならページを展開して並べ替え、Ctrl+Enterで実行してください。",
@@ -793,9 +793,9 @@
     "photo_only": "背景写真のみ表示"
   },
   "license": {
-    "title": "About PDF小僧 (PDF Kozou)",
+    "title": "About PDF小僧ライト (PDF Kozou Lite)",
     "formats_heading": "📂 対応ファイル形式",
-    "formats_intro": "PDF小僧は PDF のほか、画像と SVG も読み込めます。画像と SVG は内部で PDF に変換してから、分割・結合・トリミング・圧縮・画像書き出しができます。",
+    "formats_intro": "PDF小僧ライトは PDF のほか、画像と SVG も読み込めます。画像と SVG は内部で PDF に変換してから、分割・結合・トリミング・圧縮・画像書き出しができます。",
     "formats_direct": "✅ 直接対応（PDF として処理）",
     "formats_convert": "🔄 自動変換して対応",
     "formats_note_title": "💡 変換について:",
@@ -832,14 +832,14 @@
     "license_usage_hayro": "PDFの描画・文字の取得",
     "license_usage_ui": "画面（UI）",
     "notices_heading": "📄 著作権表示",
-    "notices_intro": "PDF小僧が使っているライブラリには、フォントなどのデータが含まれています。それらの著作権表示と、すべての依存ライブラリのライセンスを示します。",
+    "notices_intro": "PDF小僧ライトが使っているライブラリには、フォントなどのデータが含まれています。それらの著作権表示と、すべての依存ライブラリのライセンスを示します。",
     "notices_gs_note": "Ghostscript (AGPL v3) は、このアプリには含まれていません。別にインストールしたものを、別のプロセスとして呼び出します。そのため、ここに著作権表示は載せていません。ライセンスは Ghostscript のものに従います。",
     "notices_all_show": "すべての依存ライブラリのライセンスを表示",
     "notices_all_hide": "依存ライブラリのライセンスを閉じる",
     "notices_all_loading": "読み込み中…",
     "notices_all_error": "読み込めませんでした",
     "source_heading": "🐙 Source Code",
-    "source_body": "PDF小僧はオープンソースプロジェクトとして開発されています。機能要望やバグ報告、最新のソースコードの確認はリポジトリまで。",
+    "source_body": "PDF小僧ライトはオープンソースプロジェクトとして開発されています。機能要望やバグ報告、最新のソースコードの確認はリポジトリまで。",
     "github_btn": "GitHub",
     "gs_path_heading": "🔧 GS パスの手動指定",
     "gs_path_title": "Ghostscript 実行ファイルを指定",

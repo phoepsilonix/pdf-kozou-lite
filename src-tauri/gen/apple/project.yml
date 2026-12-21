@@ -1,6 +1,6 @@
 name: pdf-kozou
 options:
-  bundleIdPrefix: phoepsilonix.PDF-Kozou
+  bundleIdPrefix: phoepsilonix.PDF-Kozou-Lite
   deploymentTarget:
     iOS: 15.0
 fileGroups: [../../src]
@@ -10,8 +10,8 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: PDF-Kozou
-      PRODUCT_BUNDLE_IDENTIFIER: phoepsilonix.PDF-Kozou
+      PRODUCT_NAME: PDF-Kozou-Lite
+      PRODUCT_BUNDLE_IDENTIFIER: phoepsilonix.PDF-Kozou-Lite
 targetTemplates:
   app:
     type: application
@@ -40,6 +40,7 @@ targets:
       path: pdf-kozou_iOS/Info.plist
       properties:
         LSRequiresIPhoneOS: true
+        CFBundleDisplayName: PDF小僧ライト
         UILaunchStoryboardName: LaunchScreen
         UIRequiredDeviceCapabilities: [arm64, metal]
         UISupportedInterfaceOrientations:

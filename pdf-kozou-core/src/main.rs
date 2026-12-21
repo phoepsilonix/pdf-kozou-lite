@@ -27,7 +27,7 @@ use pdf_kozou_core::error::ErrorResponse;
 #[command(
     name    = "pdf-kozou-core",
     version = env!("CARGO_PKG_VERSION"),
-    about   = "PDF小僧 処理エンジン — lopdf / hayro ベース",
+    about   = "PDF小僧ライト 処理エンジン — lopdf / hayro ベース",
     long_about = None,
 )]
 struct Cli {

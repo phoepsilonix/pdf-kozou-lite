@@ -22,7 +22,7 @@
 //   (commands/platform.rs) を呼び出してこのキューをドレインする。
 //
 // Kotlin 側の実装は
-//   gen/android/app/src/main/java/phoepsilonix/pdfkozou/PendingFilesPlugin.kt
+//   gen/android/app/src/main/java/phoepsilonix/pdfkozoulite/PendingFilesPlugin.kt
 // にある。
 
 use serde::Deserialize;
@@ -62,7 +62,7 @@ pub fn kozou_pending_files_plugin() -> TauriPlugin<tauri::Wry> {
     Builder::new("kozou-pending-files")
         .setup(|app, api| {
             let handle =
-                api.register_android_plugin("phoepsilonix.pdfkozou", "PendingFilesPlugin")?;
+                api.register_android_plugin("phoepsilonix.pdfkozoulite", "PendingFilesPlugin")?;
             app.manage(KozouPendingFiles(handle));
             Ok(())
         })

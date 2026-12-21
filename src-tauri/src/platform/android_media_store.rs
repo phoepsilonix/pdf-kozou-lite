@@ -8,7 +8,7 @@
 // MediaStore の Downloads コレクションへコピーするためのブリッジ。
 //
 // 背景・設計方針は
-//   gen/android/app/src/main/java/phoepsilonix/pdfkozou/MediaStorePlugin.kt
+//   gen/android/app/src/main/java/phoepsilonix/pdfkozoulite/MediaStorePlugin.kt
 // のコメントを参照。要点だけ書くと:
 //   - Android にはモバイル向けの「フォルダ選択ダイアログ」が
 //     (tauri-plugin-dialog 経由では)存在しないため、決め打ちの
@@ -97,7 +97,7 @@ pub fn kozou_media_store_plugin() -> TauriPlugin<tauri::Wry> {
     Builder::new("kozou-media-store")
         .setup(|app, api| {
             let handle =
-                api.register_android_plugin("phoepsilonix.pdfkozou", "MediaStorePlugin")?;
+                api.register_android_plugin("phoepsilonix.pdfkozoulite", "MediaStorePlugin")?;
             app.manage(KozouMediaStore(handle));
             Ok(())
         })
