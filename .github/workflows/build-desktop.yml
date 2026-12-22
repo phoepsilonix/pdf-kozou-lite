@@ -1428,6 +1428,33 @@ jobs:
         with:
           path: ./dist # すべての成果物を dist フォルダに集約
 
+      # 403 (Resource not accessible by integration) の原因調査用。原因が分かったら削除する。
+      # GITHUB_TOKEN で (1) 下書きリリース (2) タグ(ref) をそれぞれ作成・削除し、
+      # どちらが拒否されるかとレスポンスヘッダを表示する。タグ名は v* に一致しないので
+      # ワークフローは起動しない。
+      - name: Diagnose GITHUB_TOKEN (temporary)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          API="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          H=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json")
+          show() { grep -iE '^(HTTP/|x-accepted-github-permissions|x-github-request-id|x-oauth-scopes)' "$1"; }
+
+          echo "=== (1) 下書きリリースの作成 ==="
+          curl -sS -D /tmp/h1 -o /tmp/b1 "${H[@]}" -X POST "$API/releases" \
+            -d "{\"tag_name\":\"diag-draft-$GITHUB_RUN_ID\",\"target_commitish\":\"$GITHUB_SHA\",\"name\":\"diag\",\"draft\":true}"
+          show /tmp/h1; cat /tmp/b1; echo
+          ID=$(jq -r '.id // empty' /tmp/b1)
+          if [ -n "$ID" ]; then curl -sS -o /dev/null -w "cleanup draft: %{http_code}\n" "${H[@]}" -X DELETE "$API/releases/$ID"; fi
+
+          echo "=== (2) タグ(ref)の作成 ==="
+          curl -sS -D /tmp/h2 -o /tmp/b2 "${H[@]}" -X POST "$API/git/refs" \
+            -d "{\"ref\":\"refs/tags/diag-tag-$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\"}"
+          show /tmp/h2; cat /tmp/b2; echo
+          if grep -q ' 201 ' /tmp/h2; then curl -sS -o /dev/null -w "cleanup tag: %{http_code}\n" "${H[@]}" -X DELETE "$API/git/refs/tags/diag-tag-$GITHUB_RUN_ID"; fi
+
       - name: Release to GitHub
         uses: softprops/action-gh-release@v3.0.5
         with:
