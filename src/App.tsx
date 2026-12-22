@@ -87,6 +87,22 @@ import { applyUiScale, getUiScale, loadUiScale, saveUiScale } from "./lib/uiScal
 import { uniqueFileNames } from "./lib/uniqueName";
 import { type FileEntry, usePdfStore } from "./store/usePdfStore";
 
+/** タイトルの「小僧」の後ろに付ける小さな「ライト」表記(PDF小僧ライト) */
+const liteBadge = (
+  <span
+    style={{
+      color: "var(--c-text)",
+      fontSize: "0.4em",
+      fontWeight: 400,
+      marginLeft: "0.3em",
+      opacity: 0.75,
+      letterSpacing: 0,
+    }}
+  >
+    ライト
+  </span>
+);
+
 const copyToClipboard = async (text: string) => {
   try {
     await navigator.clipboard.writeText(text);
@@ -962,6 +978,7 @@ export default function App() {
                 }
               >
                 PDF<span style={{ color: "var(--c-accent)" }}>小僧</span>
+                {liteBadge}
               </span>
               {/* Aboutボタン */}
               <button
@@ -1629,6 +1646,7 @@ function ToolShell({
             onClick={onHome}
           >
             PDF<span style={{ color: "var(--c-accent)" }}>小僧</span>
+            {liteBadge}
             {!isNarrow && (
               <span
                 style={{
