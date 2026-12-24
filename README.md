@@ -1,4 +1,4 @@
-# PDF小僧 (PDF-Kozou)
+# PDF小僧ライト (PDF-Kozou-Lite)
 
 > lopdf / hayro ベースの PDF 処理ツール — CLI / デスクトップ GUI(Rust with Tauri) / (Web 対応 未定)
 
@@ -9,10 +9,10 @@
 
 ## 概要
 
-PDF小僧は [lopdf](https://github.com/J-F-Liu/lopdf) と [hayro](https://github.com/LaurenzV/hayro) を処理エンジンとする PDF ユーティリティです。
+PDF小僧ライトは [lopdf](https://github.com/J-F-Liu/lopdf) と [hayro](https://github.com/LaurenzV/hayro) を処理エンジンとする PDF ユーティリティです。
 分割、結合、回転、トリミング、圧縮、画像変換、簡易ビューワーなどの機能を備えています。
 
-PDF小僧は、インストール後すぐに PDF の分割・結合・トリミング・回転・圧縮・画像変換などが可能です。  
+PDF小僧ライトは、インストール後すぐに PDF の分割・結合・トリミング・回転・圧縮・画像変換などが可能です。  
 さらに、より高度な画質調整やクリーンアップを求めるプロユーザー向けに、外部エンジン（Ghostscript）との連携オプションも提供しています。
 
 The app is a fully functional PDF tool out-of-the-box using the built-in lopdf / hayro engines.  
@@ -33,15 +33,6 @@ GhostScriptがセットアップされているシステムの場合、パスな
 Windowsの方は、[GhostScript for Windows版](https://ghostscript.com/releases/gsdnld.html)のセットアップをご検討ください。  
 管理者権限でのインストールが難しい場合、ユーザー権限でPortable版をインストールすることもご検討ください。  
 [Ghostscript Portable](https://portableapps.com/apps/utilities/ghostscript_portable)
-
-v1.4.5以降  
-インストール後、ユーザー環境変数のPATHに`gswin64c`がある場所のPATHを設定するか、あるいは環境変数`PDF_KOZOU_GS_HOME`または`GHOSTSCRIPTHOME`にGhostScriptをインストールしたフォルダ(gswin64cがある一つ上のフォルダ)のPATHを設定してみてください。
-
-v1.4.6以降
-PDF小僧が使用するGhostScriptをユーザーが明示的に指定できるようにしました。  
-GhostScriptがインストールされているフォルダを指定するなどで、GhostScriptを認識させることができます。  
-複数バージョン混在の環境でも、ユーザーが明示的に指定したものを優先して用いる形になります。  
-About画面から設定できます。「フォルダから検索」を押して、GhostScriptのあるフォルダを選び、「確認して保存」を押してみてください。
 
 試験的機能
 [隠しテキスト検出](hidden-text-spec.md)
@@ -118,7 +109,7 @@ pdf-kozou-coreコマンドラインはv1.7.20以前のパッケージから取�
 
 ### バイナリ
 
-[Releases](https://github.com/phoepsilonix/pdf-kozou/releases)
+[Releases](https://github.com/phoepsilonix/pdf-kozou-lite/releases)
 
 Linux,Windows版バイナリは、上記リンクからも入手できます。
 
@@ -129,41 +120,40 @@ Linux,Windows版バイナリは、上記リンクからも入手できます。
 いずれは直したいですが使用しているユーザーの環境によるので、すぐには難しそうです。  
 7zip版のアーカイブのバイナリ(v1.4.8〜)が使用できる場合には、そちらもご検討ください。(`webkit2gtk-4.1`があれば、7-zip版アーカイブのバイナリも動作するかもしれません。Ubuntuランナーでビルドしているバイナリですが、Arch系でも動いています。)
 
-| プラットフォーム | ファイル                                                                       |
-| ---------------- | ------------------------------------------------------------------------------ |
-| Windows (x64)    | `PDF-Kozou_${version}_x64-setup.exe` `PDF-Kozou_${version}_x64_en-US.msi`      |
-| Linux (x64)      | `PDF-Kozou-${version}-1.x86_64.rpm` `PDF-Kozou_${version}_amd64.deb`           |
-|                  | `PDF-Kozou_${version}_amd64.AppImage` `PDF-Kozou_${version}_amd64-linux.7z`    |
-| Android          | `PDF-Kozou_${version}_.apk` `PDF-Kozou_${version}.aab`                         |
-|                  | `app-universal-release.apk` `app-universal-release.aab`                        |
-| MacBook(MacOS)   | `PDF-Kozou_${version}_universal.dmg` `PDF-Kozou_${version}_universal-macos.7z` |
-| iPhone(iOS)      | `PDF-Kozou_${version}_.ipa` `PDF-Kozou_${version}.app`                         |
+| プラットフォーム | ファイル                                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| Windows (x64)    | `PDF-Kozou-Lite_${version}_x64-setup.exe` `PDF-Kozou-Lite_${version}_x64_en-US.msi`                 |
+| Linux (x64)      | `PDF-Kozou-${version}-1.x86_64.rpm` `PDF-Kozou-Lite_${version}_amd64.deb`                           |
+|                  | `PDF-Kozou-Lite_${version}_amd64.AppImage` `PDF-Kozou-Lite_${version}_amd64-linux.7z`               |
+| Android          | `PDF-Kozou-Lite_${version}_.apk` `PDF-Kozou-Lite_${version}.aab`                                    |
+|                  | `PDF-Kozou_Lite-${version}_universal-release.apk` `PDF-Kozou_Lite-${version}_universal-release.aab` |
+| MacBook(MacOS)   | `PDF-Kozou-Lite_${version}_universal.dmg` `PDF-Kozou-Lite_${version}_universal-macos.7z`            |
+| iPhone(iOS)      | `PDF-Kozou-Lite_${version}_.ipa` `PDF-Kozou-Lite_${version}.app`                                    |
 
 ### Microsoft Store(Windows)
 
-[PDF-Kozou(PDF小僧)](https://apps.microsoft.com/detail/9P2HDLPTT5WR?hl=ja-jp&gl=JP&ocid=pdpshare)
+[PDF-Kozou-Lite(PDF小僧ライト)](https://apps.microsoft.com/detail/9P2NDM97PLPX?hl=ja-jp&gl=JP&ocid=pdpshare) （準備中）
 
 ### Android
 
-早期アクセス版(v1.8.3〜)  
-https://play.google.com/store/apps/details?id=phoepsilonix.pdfkozou
+早期アクセス版(v2.0.0〜)  
+https://play.google.com/store/apps/details?id=phoepsilonix.pdfkozoulite
 
 GhostScriptは呼び出せないので、圧縮でのGS連携機能は取り除いています。
 
 ### MacBook(MacOS)
 
-TestFlightで公開テスト中（2026/12/07から90日間有効）  
-https://testflight.apple.com/join/WTt5ZVsH
+TestFlight（公開テスト）（2026/12/24から90日間有効）  
+https://testflight.apple.com/join/1PZ9TUT9
 
 実機環境がないため動作未確認です。
 
 ### iPhone(iOS)
 
-App Store
-https://apps.apple.com/jp/app/pdf%E5%B0%8F%E5%83%A7/id6818161708
+App Store （準備中）
 
-TestFlight（公開テスト）（2026/12/07から90日間有効）  
-https://testflight.apple.com/join/WTt5ZVsH
+TestFlight（公開テスト）（2026/12/24から90日間有効）  
+https://testflight.apple.com/join/1PZ9TUT9
 
 GhostScriptは呼び出せないので、圧縮でのGS連携機能は取り除いています。
 
