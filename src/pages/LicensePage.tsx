@@ -1,5 +1,5 @@
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // -------------------------------------------------------------------------
 
 import { openUrl as openUrlPlugin } from "@tauri-apps/plugin-opener";
@@ -697,7 +697,7 @@ const LicensePage: React.FC = () => {
         <br />
         https://github.com/phoepsilonix/pdf-kozou-lite
         <br />
-        Licensed under AGPL-3.0-or-later
+        Licensed under MIT OR Apache-2.0
         <br />
         This license applies to this version. Future releases may use a different license.
       </div>

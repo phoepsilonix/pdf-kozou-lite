@@ -1,5 +1,5 @@
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // -------------------------------------------------------------------------
 
 // src/lib/hayroStroke.ts — hayro の細線・文字の太らせ補正の選択の永続化とコアへの反映

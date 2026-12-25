@@ -1,5 +1,5 @@
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // pdf-kozou-core/src/type3_sanitize.rs
 //
 // lopdf を使って Type3 フォントを参照する BT...ET ブロックを

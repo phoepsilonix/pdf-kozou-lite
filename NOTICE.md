@@ -3,8 +3,8 @@
 ## 本ソフトウェア（PDF小僧）
 
 Copyright (C) 2026 phoepsilonix
-Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)  
-Full license: AGPL-3.0-or-later.txt
+Licensed under either of MIT license (LICENSE-MIT) or Apache License, Version 2.0 (LICENSE-APACHE), at your option.  
+SPDX-License-Identifier: MIT OR Apache-2.0
 
 本アプリはlopdfとhayroを基盤とし、Tauriなどで構築されています。  
 すべてのソースコードはGitHubで公開しています。

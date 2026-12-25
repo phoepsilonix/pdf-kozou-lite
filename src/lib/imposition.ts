@@ -1,6 +1,6 @@
 // src/lib/imposition.ts — 面付け（N-up / 製本）ユーティリティ
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 
 /**
  * 面付けモード

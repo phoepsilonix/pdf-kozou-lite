@@ -1,5 +1,5 @@
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // pdf-kozou-core/src/visible_crop.rs
 //
 // 埋め込み画像のうち「ページ上で実際に見えている範囲」だけを残して

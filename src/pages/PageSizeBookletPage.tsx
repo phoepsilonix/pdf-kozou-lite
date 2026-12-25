@@ -1,5 +1,5 @@
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // -------------------------------------------------------------------------
 // ページサイズ変更・製本（ベクター保持の面付け結合）
 //   - n-up / 見開き製本 / ページサイズ変更 を「通常PDF」として出力する。

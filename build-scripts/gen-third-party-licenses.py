@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 phoepsilonix
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """cargo-about の HTML 出力 (既定のテンプレート) から、アプリに同梱する
 public/third-party-licenses.txt を作る。
 
@@ -41,7 +41,7 @@ def main() -> int:
         crates = sorted(
             {html.unescape(c).strip() for c in re.findall(r'<li><a href="[^"]*">([^<]+)</a>', used[1])}
         )
-        # 本プロジェクト自身 (AGPL) は、サードパーティではないので含めない
+        # 本プロジェクト自身 (MIT OR Apache-2.0) は、サードパーティではないので含めない
         crates = [c for c in crates if c.split(" ")[0] not in ("pdf-kozou", "pdf-kozou-core")]
         if not crates:
             continue

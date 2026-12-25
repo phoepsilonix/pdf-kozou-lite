@@ -2,7 +2,7 @@
 
 > lopdf / hayro ベースの PDF 処理ツール — CLI / デスクトップ GUI(Rust with Tauri) / (Web 対応 未定)
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSES.md)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](LICENSES.md)
 [![Rust](https://img.shields.io/badge/rust-1.75%2B-orange.svg)](https://www.rust-lang.org/)
 
 ---
@@ -297,12 +297,12 @@ pdf-kozou
 
 ## ライセンス
 
-このプロジェクトは **GNU Affero General Public License v3.0 (AGPL-3.0)** のもとで公開されています。
+このプロジェクトは **MIT License** または **Apache License 2.0** のいずれかを選択して利用できます (`MIT OR Apache-2.0`)。
 
 詳細は [LICENSES](LICENSES.md) を参照してください。
 
-> **ライセンスについて:** MuPDF への依存は取り除きました。現時点のライセンスは AGPL-3.0 のままです。
-> 詳細は [LICENSES](LICENSES.md) を参照してください。
+> **ライセンスについて:** MuPDF への依存を取り除いたため、PDF小僧ライトは `MIT OR Apache-2.0` に変更しました。
+> 過去に AGPL-3.0 で公開した版は、そのまま AGPL-3.0 です。詳細は [LICENSES](LICENSES.md) を参照してください。
 
 ---
 

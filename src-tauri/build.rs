@@ -1,5 +1,5 @@
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // -------------------------------------------------------------------------
 
 /// iOS: フォルダ選択・ファイル選択ピッカー(Objective-C)を Rust ライブラリへ組み込む。

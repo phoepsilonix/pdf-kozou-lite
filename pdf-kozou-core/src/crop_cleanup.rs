@@ -1,5 +1,5 @@
 // Copyright (C) 2026 phoepsilonix
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // pdf-kozou-core/src/crop_cleanup.rs
 //
 // トリミング後に CropBox と全く重ならない XObject の Do 命令を削除し、
