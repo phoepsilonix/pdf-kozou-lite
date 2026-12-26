@@ -335,7 +335,10 @@ mod svg_sheet_tests {
         let xobjects = resources.get(b"XObject").unwrap().as_dict().unwrap();
         let id = xobjects.get(b"S1").unwrap().as_reference().unwrap();
         let form = doc.get_object(id).unwrap().as_stream().unwrap();
-        assert_eq!(form.dict.get(b"Subtype").unwrap().as_name().unwrap(), b"Form");
+        assert_eq!(
+            form.dict.get(b"Subtype").unwrap().as_name().unwrap(),
+            b"Form"
+        );
         assert!(form.dict.has(b"Resources") && form.dict.has(b"Group"));
         assert_eq!(
             doc.get_page_content(page_id).trim_ascii(),
