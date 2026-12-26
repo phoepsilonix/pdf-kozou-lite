@@ -3638,7 +3638,6 @@ dependencies = [
  "libjpeg-turbo-rs",
  "lopdf",
  "mozjpeg-rs",
- "pdf-writer",
  "serde",
  "serde_json",
  "subsetter",
