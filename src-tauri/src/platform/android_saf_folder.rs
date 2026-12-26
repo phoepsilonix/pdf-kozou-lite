@@ -265,7 +265,8 @@ impl KozouSafFolder {
 pub fn kozou_saf_folder_plugin() -> TauriPlugin<tauri::Wry> {
     Builder::new("kozou-saf-folder")
         .setup(|app, api| {
-            let handle = api.register_android_plugin("phoepsilonix.pdfkozoulite", "SafFolderPlugin")?;
+            let handle =
+                api.register_android_plugin("phoepsilonix.pdfkozoulite", "SafFolderPlugin")?;
             app.manage(KozouSafFolder(handle));
             Ok(())
         })

@@ -93,7 +93,8 @@ impl KozouFsInfo {
 pub fn kozou_fs_info_plugin() -> TauriPlugin<tauri::Wry> {
     Builder::new("kozou-fs-info")
         .setup(|app, api| {
-            let handle = api.register_android_plugin("phoepsilonix.pdfkozoulite", "FsInfoPlugin")?;
+            let handle =
+                api.register_android_plugin("phoepsilonix.pdfkozoulite", "FsInfoPlugin")?;
             app.manage(KozouFsInfo(handle));
             Ok(())
         })
