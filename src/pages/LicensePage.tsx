@@ -698,8 +698,6 @@ const LicensePage: React.FC = () => {
         https://github.com/phoepsilonix/pdf-kozou-lite
         <br />
         Licensed under MIT OR Apache-2.0
-        <br />
-        This license applies to this version. Future releases may use a different license.
       </div>
     </div>
   );
