@@ -1458,7 +1458,7 @@ jobs:
           if grep -q ' 201 ' /tmp/h2; then curl -sS -o /dev/null -w "cleanup tag: %{http_code}\n" "${H[@]}" -X DELETE "$API/git/refs/tags/diag-tag-$GITHUB_RUN_ID"; fi
 
       - name: Release to GitHub
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           tag_name: ${{ steps.tag.outputs.name }}
           target_commitish: ${{ github.sha }}
