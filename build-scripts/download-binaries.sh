@@ -275,7 +275,7 @@ install_tessdata() {
 check_binaries() {
     echo ""
     info "══ インストール済みバイナリ確認 ══"
-    local required=(gs qpdf tesseract)
+    local required=(qpdf tesseract)   # gs は任意 (ユーザーが圧縮エンジンとして選択)
     local all_ok=true
     for bin in "${required[@]}"; do
         local names=("${bin}" "${bin}.exe")

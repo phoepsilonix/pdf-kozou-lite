@@ -12,8 +12,8 @@ PDF小僧ライトはインターネット接続なしで動作します。PDF �
 | tessdata (eng/jpn/jpn_vert) | —            | Apache 2.0 | OCR言語データ                        |
 
 > **Ghostscript について:**  
-> 本アプリには含まれません。デスクトップ版の「圧縮」でのみ、別途インストールされた Ghostscript が
-> 見つかったときに外部プロセスとして呼び出せる任意の連携で、なくても動作します。  
+> 本アプリには含まれず、必須でもありません。デスクトップ版の「圧縮」で、別途インストールされた Ghostscript が
+> 見つかったときに、標準エンジンの代わりとしてユーザーが選べる外部プロセス連携です。  
 > Ghostscript は AGPL v3 です。同梱・配布する場合は、Ghostscript 側のライセンス条件
 > ([Artifex 商用ライセンス](https://www.artifex.com/licensing/) など) に従ってください。
 
