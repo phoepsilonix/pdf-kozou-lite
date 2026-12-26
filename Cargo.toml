@@ -26,7 +26,8 @@ flate2     = "1"
 svg2pdf    = "0.13"
 # pdf-writer は svg2pdf が依存するのと同じ 0.12 系に統一する
 # （svg2pdf::to_chunk が返す Chunk/Ref を扱うため。バージョンがズレると型不一致）。
-pdf-writer = "0.16"
+# svg2pdf を更新するまで、pdf-writer だけを上げないこと。
+pdf-writer = "0.12"
 
 [patch.crates-io]
 hayro = { git = "https://github.com/phoepsilonix/hayro.git", branch = "pdf-kozou-hayro-0.10.0" }
