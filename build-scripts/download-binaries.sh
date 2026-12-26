@@ -5,9 +5,8 @@
 # PDF小僧 — オフライン同梱バイナリ ダウンロード & 配置
 #
 # 同梱ツール:
-#   Ghostscript  (AGPL v3)  — 変換・圧縮・透かし・ページ番号
+#   Ghostscript  (AGPL v3)  — 圧縮 (任意・デスクトップ版のみ。アプリ本体は同梱しない)
 #   qpdf         (Apache 2) — 分割・結合・回転・暗号化・事前最適化
-#   Poppler utils(GPL v2)   — pdftoppm / pdftotext / pdftohtml / pdftocairo
 #   Tesseract    (Apache 2) — OCR + 言語データ (eng / jpn / jpn_vert)
 #   PDFBox CLI   (Apache 2) — JVM不要なGraalVM native-image版
 #
@@ -56,7 +55,6 @@ echo ""
 GS_VER="10.03.1"
 QPDF_VER="11.9.1"
 TESS_VER="5.4.1"
-POPPLER_VER="24.08.0"
 
 # ── ヘルパー ─────────────────────────────────────────────────────────────────
 _curl() { curl -fsSL --retry 3 --retry-delay 2 "$@"; }
@@ -127,41 +125,6 @@ install_linux_x86_64() {
         [[ -n "${sys_qpdf}" ]] && copy_exe "${sys_qpdf}" "${DEST}/qpdf" && ok "qpdf (system)"
     fi
 
-    # ── Poppler utils ────────────────────────────────────────────────────────
-    info "Poppler utils のインストール ..."
-    local POPPLER_BINS=(pdftoppm pdftotext pdftohtml pdftocairo pdfinfo pdfseparate pdfunite)
-    local found_all=true
-    for bin in "${POPPLER_BINS[@]}"; do
-        local src; src="$(which "${bin}" 2>/dev/null || true)"
-        if [[ -n "${src}" ]]; then
-            copy_exe "${src}" "${DEST}/${bin}"; ok "${bin} (system)"
-        else
-            found_all=false
-            warn "${bin} が見つかりません"
-        fi
-    done
-
-    if [[ "${found_all}" == "false" ]]; then
-        warn "Poppler の一部が見つかりませんでした。"
-        warn "  Ubuntu/Debian: sudo apt-get install poppler-utils"
-        warn "  Fedora:        sudo dnf install poppler-utils"
-        warn "  Arch:          sudo pacman -S poppler"
-        # deb から直接抽出を試みる
-        info "Ubuntu deb から Poppler を抽出中 ..."
-        local DEB_URL="http://archive.ubuntu.com/ubuntu/pool/main/p/poppler/poppler-utils_24.04.0-1ubuntu4_amd64.deb"
-        local DEB_TMP; DEB_TMP="$(mktemp /tmp/pkz_poppler_XXXXXX.deb)"
-        local DEB_EXTRACT; DEB_EXTRACT="$(mktemp -d /tmp/pkz_poppler_dir_XXXXXX)"
-        if _curl -o "${DEB_TMP}" "${DEB_URL}" 2>/dev/null; then
-            dpkg-deb -x "${DEB_TMP}" "${DEB_EXTRACT}" 2>/dev/null || true
-            for bin in "${POPPLER_BINS[@]}"; do
-                find "${DEB_EXTRACT}" -name "${bin}" -type f \
-                    -exec cp {} "${DEST}/${bin}" \; 2>/dev/null || true
-                [[ -f "${DEST}/${bin}" ]] && chmod +x "${DEST}/${bin}"
-            done
-        fi
-        rm -rf "${DEB_TMP}" "${DEB_EXTRACT}"
-    fi
-
     # ── Tesseract ────────────────────────────────────────────────────────────
     info "Tesseract OCR のインストール ..."
     local sys_tess; sys_tess="$(which tesseract 2>/dev/null || true)"
@@ -203,7 +166,7 @@ install_linux_aarch64() {
     info "══ Linux aarch64 ══"
     warn "aarch64 の静的バイナリは自動ダウンロード非対応のため、"
     warn "システムのバイナリをコピーします。"
-    local bins=(gs qpdf pdftoppm pdftotext pdftohtml pdftocairo tesseract)
+    local bins=(gs qpdf tesseract)
     for bin in "${bins[@]}"; do
         local src; src="$(which "${bin}" 2>/dev/null || true)"
         if [[ -n "${src}" ]]; then
@@ -250,20 +213,6 @@ install_windows_x86_64() {
         find "${QPDF_TMP}" -name "*.dll" \
             -exec cp {} "${DEST}/" \; 2>/dev/null || true
         rm -rf "${QPDF_TMP}"; ok "qpdf ${QPDF_VER} (Windows)"
-    fi
-
-    # ── Poppler for Windows ──────────────────────────────────────────────────
-    local POPPLER_WIN_URL="https://github.com/oschwartz10612/poppler-windows/releases/download/v${POPPLER_VER}-0/Release-${POPPLER_VER}-0.zip"
-    local POPPLER_TMP; POPPLER_TMP="$(mktemp -d /tmp/pkz_poppler_win_XXXXXX)"
-    info "Downloading Poppler ${POPPLER_VER} (Windows) ..."
-    if extract_zip "poppler-win" "${POPPLER_WIN_URL}" "${POPPLER_TMP}" 2>/dev/null; then
-        for bin in pdftoppm pdftotext pdftohtml pdftocairo pdfinfo; do
-            find "${POPPLER_TMP}" -name "${bin}.exe" \
-                -exec cp {} "${DEST}/${bin}.exe" \; 2>/dev/null || true
-        done
-        find "${POPPLER_TMP}" -name "*.dll" \
-            -exec cp {} "${DEST}/" \; 2>/dev/null || true
-        rm -rf "${POPPLER_TMP}"; ok "Poppler (Windows)"
     fi
 
     # ── Tesseract for Windows ────────────────────────────────────────────────
@@ -326,7 +275,7 @@ install_tessdata() {
 check_binaries() {
     echo ""
     info "══ インストール済みバイナリ確認 ══"
-    local required=(gs qpdf pdftoppm pdftotext tesseract)
+    local required=(gs qpdf tesseract)
     local all_ok=true
     for bin in "${required[@]}"; do
         local names=("${bin}" "${bin}.exe")
