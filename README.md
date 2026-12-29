@@ -141,7 +141,8 @@ https://testflight.apple.com/join/1PZ9TUT9
 
 ### iPhone(iOS)
 
-App Store （準備中）
+App Store  
+https://apps.apple.com/jp/app/pdf%E5%B0%8F%E5%83%A7%E3%83%A9%E3%82%A4%E3%83%88/id6850183143
 
 TestFlight（公開テスト）（2026/12/27から90日間有効）  
 https://testflight.apple.com/join/1PZ9TUT9
